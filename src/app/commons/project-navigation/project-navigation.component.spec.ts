@@ -21,6 +21,7 @@ import { LegacyServiceMock } from '@/app/commons/legacy/legacy-service.mock';
 import { Router } from '@angular/router';
 import { ConfigService } from '@/app/config.service';
 import { ConfigServiceMock } from '@/app/config.service.mock';
+import { Permissions } from '@/app/api/roles/roles.model';
 
 describe('ProjectNavigationComponent', () => {
   let spectator: Spectator<ProjectNavigationComponent>;
@@ -94,6 +95,38 @@ describe('ProjectNavigationComponent', () => {
     });
 
     expect(spectator.component.videoUrl).toEqual(custom);
+  });
+
+  describe('schedule menu', () => {
+    it('enabled when user has view_project permission', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        myPermissions: [Permissions.viewProject],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuScheduleEnabled).toBeTruthy();
+    });
+
+    it('disabled when user does not have view_project permission', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        myPermissions: [Permissions.viewIssues],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuScheduleEnabled).toBeFalsy();
+    });
   });
 
   describe('menu active', () => {
