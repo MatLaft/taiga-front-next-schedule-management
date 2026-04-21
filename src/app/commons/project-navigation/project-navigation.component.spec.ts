@@ -129,6 +129,38 @@ describe('ProjectNavigationComponent', () => {
     });
   });
 
+  describe('gantt menu', () => {
+    it('enabled when user has view_project permission', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        myPermissions: [Permissions.viewProject],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuGanttEnabled).toBeTruthy();
+    });
+
+    it('disabled when user does not have view_project permission', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        myPermissions: [Permissions.viewIssues],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuGanttEnabled).toBeFalsy();
+    });
+  });
+
   describe('menu active', () => {
     const legacyServiceMockFactory = (section = '', breadcrumb: string[] = []) => {
       return {

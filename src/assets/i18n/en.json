@@ -884,6 +884,7 @@
             "BACKLOG": "Backlog",
             "KANBAN": "Kanban",
             "ISSUES": "Issues",
+            "GANTT": "Gantt",
             "WIKI": "Wiki",
             "TEAM": "Team",
             "MEETUP": "Meetup",

@@ -146,6 +146,24 @@ Copyright (c) 2021-present Kaleidos INC
           </span>
         </a>
       </li>
+      <li
+        *ngIf="isMenuGanttEnabled"
+        class="menu-option"
+        [class.active]="section === 'gantt'"
+        [class.active-dialog]="dialog.type === 'gantt'"
+        (mouseenter)="popup($event, 'gantt')"
+        (mouseleave)="out()">
+        <a
+          [routerLink]="[baseHref, 'project', project.slug, 'gantt']"
+          title="{{'PROJECT.SECTION.GANTT' | translate}}">
+          <svg>
+            <use href="#calendar" />
+          </svg>
+          <span class="menu-option-text" data-animation="text">
+            {{'PROJECT.SECTION.GANTT' | translate}}
+          </span>
+        </a>
+      </li>
     </ul>
 
     <ul class="menu-secondary main-menu">
