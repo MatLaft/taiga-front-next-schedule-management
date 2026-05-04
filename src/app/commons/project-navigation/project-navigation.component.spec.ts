@@ -98,10 +98,10 @@ describe('ProjectNavigationComponent', () => {
   });
 
   describe('schedule menu', () => {
-    it('enabled when user has view_project permission', () => {
+    it('enabled when user has view_schedule permission', () => {
       const project = {
         ...ProjectMockFactory.build(),
-        myPermissions: [Permissions.viewProject],
+        myPermissions: [Permissions.viewSchedule],
       };
 
       spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
@@ -113,7 +113,7 @@ describe('ProjectNavigationComponent', () => {
       expect(spectator.component.isMenuScheduleEnabled).toBeTruthy();
     });
 
-    it('disabled when user does not have view_project permission', () => {
+    it('disabled when user does not have view_schedule permission', () => {
       const project = {
         ...ProjectMockFactory.build(),
         myPermissions: [Permissions.viewIssues],
@@ -130,10 +130,10 @@ describe('ProjectNavigationComponent', () => {
   });
 
   describe('gantt menu', () => {
-    it('enabled when user has view_project permission', () => {
+    it('enabled when user has view_gantt permission', () => {
       const project = {
         ...ProjectMockFactory.build(),
-        myPermissions: [Permissions.viewProject],
+        myPermissions: [Permissions.viewGantt],
       };
 
       spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
@@ -145,7 +145,7 @@ describe('ProjectNavigationComponent', () => {
       expect(spectator.component.isMenuGanttEnabled).toBeTruthy();
     });
 
-    it('disabled when user does not have view_project permission', () => {
+    it('disabled when user does not have view_gantt permission', () => {
       const project = {
         ...ProjectMockFactory.build(),
         myPermissions: [Permissions.viewIssues],

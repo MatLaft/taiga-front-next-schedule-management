@@ -270,10 +270,10 @@ export class ProjectNavigationComponent implements OnChanges, OnInit {
     return this.project.isIssuesActivated && this.project.myPermissions.includes(Permissions.viewIssues);
   }
   get isMenuScheduleEnabled() {
-    return this.project.myPermissions.includes(Permissions.viewProject);
+    return this.project.myPermissions.includes(Permissions.viewSchedule);
   }
   get isMenuGanttEnabled() {
-    return this.project.myPermissions.includes(Permissions.viewProject);
+    return this.project.myPermissions.includes(Permissions.viewGantt);
   }
 
   get isMenuWikiEnabled() {

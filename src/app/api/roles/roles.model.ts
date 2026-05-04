@@ -49,6 +49,13 @@ export enum Permissions {
   modifyWikiPage = 'modify_wiki_page',
   commentWikiPage = 'comment_wiki_page',
   deleteWikiPage = 'delete_wiki_page',
+  // Schedule & Gantt
+  viewSchedule = 'view_schedule',
+  viewGantt = 'view_gantt',
+  modifyScheduleLinks = 'modify_schedule_links',
+  modifyScheduleDates = 'modify_schedule_dates',
+  modifyScheduleColor = 'modify_schedule_color',
+  modifyGanttListOrder = 'modify_gantt_list_order',
   // Project
   viewProject = 'view_project',
   modifyProject = 'modify_project',
