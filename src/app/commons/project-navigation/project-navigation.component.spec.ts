@@ -127,6 +127,22 @@ describe('ProjectNavigationComponent', () => {
 
       expect(spectator.component.isMenuScheduleEnabled).toBeFalsy();
     });
+
+    it('disabled when schedule module is deactivated', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        isScheduleActivated: false,
+        myPermissions: [Permissions.viewSchedule],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuScheduleEnabled).toBeFalsy();
+    });
   });
 
   describe('gantt menu', () => {
@@ -149,6 +165,22 @@ describe('ProjectNavigationComponent', () => {
       const project = {
         ...ProjectMockFactory.build(),
         myPermissions: [Permissions.viewIssues],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuGanttEnabled).toBeFalsy();
+    });
+
+    it('disabled when schedule module is deactivated', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        isScheduleActivated: false,
+        myPermissions: [Permissions.viewGantt],
       };
 
       spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {

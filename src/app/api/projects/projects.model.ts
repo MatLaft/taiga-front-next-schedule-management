@@ -113,6 +113,7 @@ export type ProjectListEntry = Pick<Project,
   'isFeatured' |
   'isIssuesActivated' |
   'isKanbanActivated' |
+  'isScheduleActivated' |
   'isLookingForPeople' |
   'isPrivate' |
   'isWatcher' |
@@ -187,6 +188,7 @@ export interface Project {
   isFeatured: boolean;
   isIssuesActivated: boolean;
   isKanbanActivated: boolean;
+  isScheduleActivated: boolean;
   isLookingForPeople: boolean;
   isOutOfOwnerLimits: boolean;
   isPrivate: boolean;

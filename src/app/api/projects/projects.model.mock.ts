@@ -52,6 +52,7 @@ export const ProjectMockFactory = Factory.Sync.makeFactory<Project>({
   isFeatured: faker.random.boolean(),
   isIssuesActivated: faker.random.boolean(),
   isKanbanActivated: faker.random.boolean(),
+  isScheduleActivated: true,
   isLookingForPeople: faker.random.boolean(),
   isOutOfOwnerLimits: faker.random.boolean(),
   isPrivate: faker.random.boolean(),
