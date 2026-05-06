@@ -129,14 +129,15 @@ Copyright (c) 2021-present Kaleidos INC
         </a>
       </li>
       <li
-        *ngIf="isMenuScheduleEnabled"
-        class="menu-option"
-        [class.active]="section === 'schedule'"
-        [class.active-dialog]="dialog.type === 'schedule'"
-        (mouseenter)="popup($event, 'schedule')"
+        *ngIf="isMenuScheduleGroupEnabled"
+        class="menu-option schedule"
+        [class.active]="scheduleVisible"
+        [class.active-dialog]="dialog.type === 'schedule' || ((section === 'schedule' || section === 'gantt') && scheduleVisible)"
+        (mouseenter)="popupSchedule($event)"
         (mouseleave)="out()">
-        <a
-          [routerLink]="[baseHref, 'project', project.slug, 'schedule']"
+        <button
+          (click)="toggleSchedule()"
+          type="button"
           title="{{'PROJECT.SECTION.SCHEDULE' | translate}}">
           <svg>
             <use href="#calendar" />
@@ -144,25 +145,32 @@ Copyright (c) 2021-present Kaleidos INC
           <span class="menu-option-text" data-animation="text">
             {{'PROJECT.SECTION.SCHEDULE' | translate}}
           </span>
-        </a>
-      </li>
-      <li
-        *ngIf="isMenuGanttEnabled"
-        class="menu-option"
-        [class.active]="section === 'gantt'"
-        [class.active-dialog]="dialog.type === 'gantt'"
-        (mouseenter)="popup($event, 'gantt')"
-        (mouseleave)="out()">
-        <a
-          [routerLink]="[baseHref, 'project', project.slug, 'gantt']"
-          title="{{'PROJECT.SECTION.GANTT' | translate}}">
-          <svg>
-            <use href="#calendar" />
+          <svg class="agile-chevron" data-animation="text">
+            <use href="#chevron-left" />
           </svg>
-          <span class="menu-option-text" data-animation="text">
-            {{'PROJECT.SECTION.GANTT' | translate}}
-          </span>
-        </a>
+        </button>
+        <ul class="child-menu">
+          <li *ngIf="isMenuScheduleEnabled" class="menu-option">
+            <a
+              [routerLink]="[baseHref, 'project', project.slug, 'schedulelist']"
+              routerLinkActive="active"
+              title="{{'PROJECT.SECTION.ACTIVITIES_LIST' | translate}}">
+              <span class="menu-option-text" data-animation="text">
+                {{'PROJECT.SECTION.ACTIVITIES_LIST' | translate}}
+              </span>
+            </a>
+          </li>
+          <li *ngIf="isMenuGanttEnabled" class="menu-option">
+            <a
+              [routerLink]="[baseHref, 'project', project.slug, 'gantt']"
+              routerLinkActive="active"
+              title="{{'PROJECT.SECTION.GANTT' | translate}}">
+              <span class="menu-option-text" data-animation="text">
+                {{'PROJECT.SECTION.GANTT' | translate}}
+              </span>
+            </a>
+          </li>
+        </ul>
       </li>
     </ul>
 
@@ -281,7 +289,7 @@ Copyright (c) 2021-present Kaleidos INC
   [style.left.px]="dialog.left">
   <div class="dialog-main menu-option">
     <a
-      *ngIf="dialog.slug && dialog.type !== 'scrum'"
+      *ngIf="dialog.slug && dialog.type !== 'scrum' && dialog.type !== 'schedule'"
       [href]="dialog.slug"
       [style.height.px]="dialog.mainLinkHeight"
       class="main-link">
@@ -290,7 +298,7 @@ Copyright (c) 2021-present Kaleidos INC
         </span>
     </a>
     <div
-      *ngIf="dialog.type === 'scrum'"
+      *ngIf="dialog.type === 'scrum' || dialog.type === 'schedule'"
       [style.height.px]="dialog.mainLinkHeight"
       class="main-link">
       <span class="dialog-text">

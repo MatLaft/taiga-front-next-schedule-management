@@ -37,7 +37,8 @@ Copyright (c) 2021-present Kaleidos INC
 :host(.collapsed) {
   width: 48px;
 
-  & .scrum .child-menu {
+  & .scrum .child-menu,
+  & .schedule .child-menu {
     display: none;
   }
 }
@@ -180,7 +181,8 @@ h1 {
   }
 }
 
-.scrum {
+.scrum,
+.schedule {
   &.active {
     & .agile-chevron {
       transform: rotate(90deg);

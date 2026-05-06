@@ -78,6 +78,7 @@ export class ProjectNavigationComponent implements OnChanges, OnInit {
 
   public videoUrl: string | null;
   public scrumVisible = false;
+  public scheduleVisible = false;
   public collapseText = true;
   public section!: string;
   public dialog: ProjectMenuDialog = {
@@ -130,6 +131,10 @@ export class ProjectNavigationComponent implements OnChanges, OnInit {
 
     if (this.section === 'backlog') {
       this.scrumVisible = (localStorage.getItem('projectnav-scrum') === 'true');
+    }
+
+    if (['schedule', 'gantt'].includes(this.section)) {
+      this.scheduleVisible = (localStorage.getItem('projectnav-schedule') === 'true');
     }
   }
 
@@ -193,6 +198,14 @@ export class ProjectNavigationComponent implements OnChanges, OnInit {
     });
 
     this.initDialog(event.target as HTMLElement, 'scrum', children);
+  }
+
+  public popupSchedule(event: MouseEvent) {
+    if (!this.collapsed) {
+      return;
+    }
+
+    this.initDialog(event.target as HTMLElement, 'schedule', this.scheduleMenuChildren);
   }
 
   public get milestones() {
@@ -277,6 +290,9 @@ export class ProjectNavigationComponent implements OnChanges, OnInit {
     return this.project.isScheduleActivated !== false &&
       this.project.myPermissions.includes(Permissions.viewGantt);
   }
+  get isMenuScheduleGroupEnabled() {
+    return this.isMenuScheduleEnabled || this.isMenuGanttEnabled;
+  }
 
   get isMenuWikiEnabled() {
     return this.project.isWikiActivated && this.project.myPermissions.includes(Permissions.viewWikiPages);
@@ -291,13 +307,43 @@ export class ProjectNavigationComponent implements OnChanges, OnInit {
     }
   }
 
+  public toggleSchedule() {
+    if (this.collapsed) {
+      this.router.navigate(['/project', this.project.slug, 'schedulelist']);
+    } else {
+      this.scheduleVisible = !this.scheduleVisible;
+      localStorage.setItem('projectnav-schedule', String(this.scheduleVisible));
+    }
+  }
+
   public toggleCollapse() {
     this.collapsed = !this.collapsed;
     localStorage.setItem('projectnav-collapsed', String(this.collapsed));
 
     if (this.collapsed) {
       this.scrumVisible = false;
+      this.scheduleVisible = false;
     }
+  }
+
+  get scheduleMenuChildren(): ProjectMenuDialog['children'] {
+    const children: ProjectMenuDialog['children'] = [];
+
+    if (this.isMenuScheduleEnabled) {
+      children.push({
+        text: this.translateService.instant('PROJECT.SECTION.ACTIVITIES_LIST'),
+        link: [this.baseHref, 'project', this.project.slug, 'schedulelist'],
+      });
+    }
+
+    if (this.isMenuGanttEnabled) {
+      children.push({
+        text: this.translateService.instant('PROJECT.SECTION.GANTT'),
+        link: [this.baseHref, 'project', this.project.slug, 'gantt'],
+      });
+    }
+
+    return children;
   }
 
   private videoConferenceUrl(): string | null {

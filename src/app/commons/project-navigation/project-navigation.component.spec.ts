@@ -145,6 +145,54 @@ describe('ProjectNavigationComponent', () => {
     });
   });
 
+  describe('schedule group menu', () => {
+    it('enabled when user has only view_schedule permission', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        myPermissions: [Permissions.viewSchedule],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuScheduleGroupEnabled).toBeTruthy();
+    });
+
+    it('enabled when user has only view_gantt permission', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        myPermissions: [Permissions.viewGantt],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuScheduleGroupEnabled).toBeTruthy();
+    });
+
+    it('disabled when module is deactivated', () => {
+      const project = {
+        ...ProjectMockFactory.build(),
+        isScheduleActivated: false,
+        myPermissions: [Permissions.viewSchedule, Permissions.viewGantt],
+      };
+
+      spectator = createHost(`<tg-project-navigation [project]="project"></tg-project-navigation>`, {
+        hostProps: {
+          project,
+        },
+      });
+
+      expect(spectator.component.isMenuScheduleGroupEnabled).toBeFalsy();
+    });
+  });
+
   describe('gantt menu', () => {
     it('enabled when user has view_gantt permission', () => {
       const project = {

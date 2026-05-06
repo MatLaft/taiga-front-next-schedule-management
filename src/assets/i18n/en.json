@@ -884,6 +884,8 @@
             "BACKLOG": "Backlog",
             "KANBAN": "Kanban",
             "ISSUES": "Issues",
+            "SCHEDULE": "Schedule",
+            "ACTIVITIES_LIST": "Activities list",
             "GANTT": "Gantt",
             "WIKI": "Wiki",
             "TEAM": "Team",
